@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.serviceName }}
+  namespace: dev
+  description: Newly Onboarded Service with Template
+  tags:
+    - dev
+    - onboard
+  annotations:
+    jenkins.io/job-full-name: "${{ values.project.toUpperCase() }}/${{ values.branch | upper }}/${{ values.serviceName }}"
+    sonarqube.org/project-key: taomish/${{ values.serviceName }}
+    sonar.com/server-url: https://dev.ctrm-xceler.com/sonarqube
+    aws.amazon.com/inspector-component-name: "${{ values.serviceName }}"
+    xceler-service.io/appType: "${{ values.appType }}"
+    xceler-service.io/techStack: "${{ values.techStack }}"
+    xceler-service.io/helmChart: "${{ values.helmChart }}"
+    xceler-service.io/imagePrefix: "${{ values.imagePrefix }}"
+    backstage.io/created-by: "${{ values.ownerEntityRef }}"
+    taomish.io/onboarded-by-name: "${{ values.ownerName }}"
+spec:
+  helmchart: ${{values.helmChart}}
+  type: service
+  lifecycle: development
+  owner: "${{ values.ownerEntityRef }}"

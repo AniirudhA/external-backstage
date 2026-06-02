@@ -1,0 +1,30 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<flow-definition plugin="workflow-job">
+  <actions/>
+  <description>Xceler Service CI/CD Pipeline</description>
+  <keepDependencies>false</keepDependencies>
+  <properties/>
+  <definition class="org.jenkinsci.plugins.workflow.cps.CpsFlowDefinition" plugin="workflow-cps">
+    <script>@Library('devops-scripts-pre-check') _
+
+BUILD_DEPLOY_PIPELINE( 
+ Branch: "${{ values.branch | lower }}",
+ region: "${{ values.region }}",
+ agentLabel: "${{ values.appType }}-agent",
+ project: "${{ values.project | lower  }}",
+ sourcePath: "${{ values.sourcePath }}",
+ sourceBinaryPath: "${{ values.sourceBinaryPath }}",
+ ImagePrefix: "${{ values.imagePrefix }}",
+ helmChart: "${{ values.helmChart }}",
+ appType: "${{ values.appType }}",
+ environments: [
+  [name: "${{  values.namespace}}", k8sConfig: 's3://devops-essentials/central/kubeconfig/taomish-central-ctrm-stage-config', allowCurl: "${{ values.allowCurl }}"]
+ ]
+)
+
+    </script>
+    <sandbox>true</sandbox>
+  </definition>
+  <triggers/>
+  <disabled>false</disabled>
+</flow-definition>

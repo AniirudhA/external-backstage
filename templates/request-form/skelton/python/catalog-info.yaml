@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.serviceName }}
+  namespace: dev
+  tags:
+    - dev
+    - onboard
+  description: Newly Onboarded Service with Template
+  annotations:
+    grafana/dashboard-selector: 'title == ${{ values.serviceName }} || title == "K9s"'
+    jenkins.io/job-full-name: ${{ values.project }}/${{ values.branch | upper }}/${{ values.serviceName }}
+    backstage.io/source-location: url:https://bitbucket.org/taomish/${{ values.serviceName }}
+    aws.amazon.com/inspector-resource-id: arn:aws:ecr:ap-south-1:979668027692:repository/${{ values.serviceName }}
+    sonarqube.org/project-key: taomish/${{ values.serviceName }}
+    company.com/snyk-report: https://ctrm-snyk-reports.s3.ap-south-1.amazonaws.com/${{ values.serviceName }}/latest-report.html
+    backstage.io/created-by: "${{ values.ownerEntityRef }}"
+    taomish.io/onboarded-by-name: "${{ values.ownerName }}"
+spec:
+  helmchart: ${{values.helmChart}}
+  type: service
+  lifecycle: development
+  owner: "${{ values.ownerEntityRef }}"

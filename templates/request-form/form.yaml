@@ -1,0 +1,110 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: onboard
+  title: Onboard Service with Approval
+  description: Submit request for new service onboarding with approval workflow
+  tags:
+    - jenkins
+    - ci
+    - approval
+
+spec:
+  owner: group:default/ctrm-dev-lead
+  type: service
+
+  parameters:
+    - title: Service Configuration
+      required:
+        - serviceName
+      properties:
+        serviceName:
+          title: Service Name
+          type: string
+
+        project:
+          title: Project
+          type: string
+          enum: [CTRM, TARU, OGA]
+
+        branch:
+          title: Branch
+          type: string
+          enum: [develop, feature]
+          default: develop
+
+        techStack:
+          title: Tech Stack
+          type: string
+          enum:
+            - java
+            - node
+            - python
+            - angular
+            - react
+
+        imagePrefix:
+          title: Image Prefix
+          type: string
+          default: D
+          enum: [D, P]
+
+        sourcePath:
+          type: string
+          default: "."
+
+        sourceBinaryPath:
+          type: string
+          default: "."
+
+        contextPath:
+          type: string
+          default: "/"
+
+        region:
+          type: string
+          default: ap-south-1
+          readOnly: true
+
+    - title: Deployment
+      required:
+        - nameSpace
+      properties:
+        nameSpace:
+          type: string
+          enum: [develop]
+          default: develop
+
+        allowCurl:
+          type: boolean
+          default: true
+
+  steps:
+    - id: send-approval-email
+      name: Send Approval Email
+      action: send:email
+      input:
+        to: anirudh.a@taomish.com
+        subject: "Approval Required - ${{ parameters.serviceName }}"
+        text: |
+          Hello Team,
+
+          A new service onboarding request requires approval.
+
+          🔹 Service: ${{ parameters.serviceName }}
+          🔹 Project: ${{ parameters.project }}
+          🔹 Tech Stack: ${{ parameters.techStack }}
+          🔹 Branch: ${{ parameters.branch }}
+          🔹 Requested By: ${{ user.entity.metadata.name }}
+
+          To Approve or Reject
+          👉 Link: https://taomish-backstage.ctrm-xceler.com/dev-services
+
+          Thanks,
+          DevOps Team
+
+  output:
+    text:
+      - title: Request Submitted
+        content: |
+          Approval request sent successfully for `${{ parameters.serviceName }}`.

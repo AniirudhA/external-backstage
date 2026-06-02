@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "xceler-service.fullname" . }}
+  namespace: devops-platform
+  labels:
+    {{ include "xceler-service.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{ include "xceler-service.labels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{ include "xceler-service.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: xceler-service-t
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          resources:
+            {{ toYaml .Values.resources | nindent 14 }}
