@@ -8,10 +8,14 @@
 
 import { createBackend } from '@backstage/backend-defaults';
 
+
 const backend = createBackend();
 
 backend.add(import('@backstage/plugin-app-backend'));
 backend.add(import('@backstage/plugin-proxy-backend'));
+
+// Custom plugin for dashboard features
+backend.add(import('@internal/backstage-plugin-dashboard-plugin-backend'));
 
 // scaffolder plugin
 backend.add(import('@backstage/plugin-scaffolder-backend'));
@@ -66,4 +70,5 @@ backend.add(import('@backstage/plugin-signals-backend'));
 // mcp actions plugin
 backend.add(import('@backstage/plugin-mcp-actions-backend'));
 
+backend.add(import('@internal/backstage-plugin-dashboard-plugin-backend'));
 backend.start();

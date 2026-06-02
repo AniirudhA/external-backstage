@@ -1,0 +1,13 @@
+diff --git a/index.js b/index.js
+index 956afd0b8da967f39975ccd3980e20e5abc40f04..a97f6a4829f282c063372dae36d25fd128d8081d 100644
+--- a/index.js
++++ b/index.js
+@@ -13,7 +13,7 @@ function inquire(moduleName) {
+     if (typeof require !== "function") {
+       return null;
+     }
+-    var mod = require(moduleName);
++    var mod = eval("require")(moduleName);
+     if (mod && (mod.length || Object.keys(mod).length)) return mod;
+     return null;
+   } catch (err) {

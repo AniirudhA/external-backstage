@@ -56,7 +56,6 @@ type TenantDashboard = {
 };
 
 const activeTenantId = 'tenant-acme';
-const onboardTemplateRoute = '/create/templates/default/onboard';
 
 const dashboards: TenantDashboard[] = [
   {
@@ -430,7 +429,7 @@ export const HomePage = () => {
                 color="primary"
                 startIcon={<AddCircleOutlineIcon />}
                 component={RouterLink}
-                to={onboardTemplateRoute}
+                to="/catalog-import"
               >
                 Register service
               </Button>
@@ -593,7 +592,7 @@ export const HomePage = () => {
                       variant="outlined"
                       startIcon={<AddCircleOutlineIcon />}
                       component={RouterLink}
-                      to={onboardTemplateRoute}
+                      to="/catalog-import"
                     >
                       Register service
                     </Button>
