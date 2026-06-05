@@ -1,4 +1,4 @@
-import React, { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { AppRootWrapperBlueprint } from '@backstage/plugin-app-react';
 import { useLocation } from 'react-router-dom';
 
@@ -17,7 +17,7 @@ const landingPageChromeStyles = `
 const LandingPageChrome = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   const hideSidebar =
-    location.pathname === '/' ||
+    location.pathname === '/request' ||
     location.pathname === '/signin' ||
     location.pathname === '/signup';
 

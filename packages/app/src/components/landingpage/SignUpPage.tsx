@@ -1,4 +1,3 @@
-import React from 'react';
 import { HtmlPage } from './HtmlPage';
 
 const signUpPageUrl = new URL('./signup.html', import.meta.url).toString();

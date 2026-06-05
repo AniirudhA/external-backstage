@@ -6,7 +6,7 @@ app:
   packages: all
 
   extensions:
-    # Keep the catalog index page on its default route so the landing page can own /
+    # Keep the catalog index page on its default route so the dashboard can own /
     - page:catalog:
         config:
           path: /catalog
@@ -21,6 +21,7 @@ backend:
   # auth:
   #   keys:
   #     - secret: ${BACKEND_SECRET}
+
   baseUrl: http://localhost:7007
   listen:
     port: 7007
@@ -62,14 +63,41 @@ integrations:
     # - host: ghe.example.net
     #   apiBaseUrl: https://ghe.example.net/api/v3
     #   token: ${GHE_TOKEN}
+  grafana:
+    - host: ${GRAFANA_URL}
+      token: ${GRAFANA_API_KEY}
 
 proxy:
-  ### Example for how to add a proxy endpoint for the frontend.
+  '/api/proxy/grafana':
+     target: ${GRAFANA_URL}
+     changeOrigin: true
+     headers:
+       Authorization: Bearer ${GRAFANA_API_KEY}
+    # May be a public or an internal DNS
+      ### Example for how to add a proxy endpoint for the frontend.
   ### A typical reason to do this is to handle HTTPS and CORS for internal services.
   # endpoints:
   #   '/test':
   #     target: 'https://example.com'
   #     changeOrigin: true
+grafana:
+  # Publicly accessible domain
+  domain: ${GRAFANA_URL}
+  token: ${GRAFANA_API_KEY}
+  enabled: true
+
+  # Is unified alerting enabled in Grafana?
+  # See: https://grafana.com/blog/2021/06/14/the-new-unified-alerting-system-for-grafana-everything-you-need-to-know/
+  # Optional. Default: false
+  unifiedAlerting: false
+
+  # How many pages of Grafana Dashboard search results to check for dashboards?
+  # Optional. Default: 1
+  grafanaDashboardMaxPages: 1
+
+  # What limit value to pass for each query to the Grafana Dashboard search endpoint?
+  # Optional. Default: 1000; Max: 5000 (upstream limit)
+  grafanaDashboardSearchLimit: 1000
 
 # Reference documentation http://backstage.io/docs/features/techdocs/configuration
 # Note: After experimenting with basic setup, use CI/CD to generate docs
@@ -83,6 +111,9 @@ proxy:
 #     type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
 
 auth:
+  environment: development
+  session:
+    secret: backstage-dev-secret-1234567890
   # see https://backstage.io/docs/auth/ to learn about auth providers
   providers:
     # See https://backstage.io/docs/auth/guest/provider

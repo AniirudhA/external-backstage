@@ -15,7 +15,7 @@ const signUpRouteRef = createRouteRef();
 
 const landingPage = PageBlueprint.make({
   params: {
-    path: '/',
+    path: '/request',
     routeRef: rootRouteRef,
     title: 'New Request',
     icon: <HomeIcon fontSize="inherit" />,
